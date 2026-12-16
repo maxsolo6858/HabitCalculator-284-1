@@ -20,12 +20,12 @@ namespace HabitCalculator
                 {
                     case "1":
                         // TODO: Студент 1: Добавить вызов функции CalculateSteps()
-                        Console.WriteLine("Функция подсчёта шагов пока не реализована.");
+                        CalculateSteps();
                         break;
                     case "2":
-                        // TODO: Студент 2: Добавить вызов функции CalculateWater()
-                        Console.WriteLine("Функция подсчёта воды пока не реализована.");
+                        CalculateWater();
                         break;
+
                     case "3":
                         // TODO: Студент 3: Добавить вызов функции CalculatePages()
                         Console.WriteLine("Функция прочитанных страниц пока не реализована.");
@@ -35,8 +35,7 @@ namespace HabitCalculator
                         Console.WriteLine("Функция подсчёта калорий пока не реализована.");
                         break;
                     case "5":
-                        // TODO: Студент 5: Добавить вызов функции CalculateMeditation()
-                        Console.WriteLine("Функция минут медитации пока не реализована.");
+                        CalculateMeditation();
                         break;
                     case "6":
                         // TODO: Студент 6: Добавить вызов функции CalculateSquats()
@@ -48,11 +47,11 @@ namespace HabitCalculator
                         break;
                     case "8":
                         // TODO: Студент 8: Добавить вызов функции CalculateSleep()
-                        Console.WriteLine("Функция качества сна пока не реализована.");
+                        CalculateSleep();
                         break;
                     case "9":
                         // TODO: Студент 9: Добавить вызов функции CalculateBMI()
-                        Console.WriteLine("Функция калькулятора ИМТ пока не реализована.");
+                        CalculateBMI();
                         break;
                     case "10":
                         // TODO: Студент 10: Добавить вызов функции CalculateHeartRate()
@@ -126,23 +125,129 @@ namespace HabitCalculator
         // ============================================================
         //
         // СТУДЕНТ 1: Добавьте сюда метод CalculateSteps()
-        //
+        static void CalculateSteps()
+{
+    Console.Write("Введите количество шагов за сегодня: ");
+    int steps = int.Parse(Console.ReadLine());
+    double kilometers = steps * 0.75 / 1000;
+    double calories = steps * 0.04;
+    Console.WriteLine($"\nРезультаты:");
+    Console.WriteLine($"Пройдено: {kilometers:F2} км");
+    Console.WriteLine($"Сожжено: {calories:F0} ккал");
+    Console.Write("\nРекомендация: ");
+    if (steps < 5000)
+        Console.WriteLine("Мало двигаетесь! Постарайтесь проходить минимум 5000 шагов.");
+    else if (steps < 10000)
+        Console.WriteLine("Хороший результат! Но до нормы 10000 шагов ещё немного.");
+    else
+        Console.WriteLine("Отлично! Вы выполнили норму шагов!");
+}
+
         // СТУДЕНТ 2: Добавьте сюда метод CalculateWater()
-        //
+        
+        static void CalculateWater()
+{
+    Console.Write("Сколько стаканов воды (250 мл) вы выпили сегодня? ");
+    int glasses = int.Parse(Console.ReadLine());
+    double liters = glasses * 0.25;
+    double norm = 2.0;
+    double percent = (liters / norm) * 100;
+    Console.WriteLine($"\nРезультаты:");
+    Console.WriteLine($"Выпито: {liters:F1} литров");
+    Console.WriteLine($"Выполнено: {percent:F0}% от нормы (2 литра)");
+    Console.Write("\nРекомендация: ");
+    if (liters < 1.0)
+        Console.WriteLine("Пейте больше воды! Это важно для здоровья.");
+    else if (liters < 2.0)
+        Console.WriteLine("Хорошо, но до нормы ещё немного. Выпейте ещё стакан!");
+    else
+        Console.WriteLine("Отлично! Вы поддерживаете водный баланс!");
+}
+
+
         // СТУДЕНТ 3: Добавьте сюда метод CalculatePages()
         //
         // СТУДЕНТ 4: Добавьте сюда метод CalculateCalories()
         //
         // СТУДЕНТ 5: Добавьте сюда метод CalculateMeditation()
+        static void CalculateMeditation()
+        {
+    Console.Write("Сколько минут вы медитировали сегодня? ");
+    int minutes = int.Parse(Console.ReadLine());
+    int norm = 10;
+    double stressReduction = Math.Min(minutes * 10, 100);
+    Console.WriteLine($"\nРезультаты:");
+    Console.WriteLine($"Время медитации: {minutes} минут");
+    Console.WriteLine($"Снижение уровня стресса: {stressReduction:F0}%");
+    if (minutes >= norm)
+        Console.WriteLine($"Отлично! Вы выполнили норму ({norm} минут)!");
+    else
+        Console.WriteLine($"До нормы осталось {norm - minutes} минут.");
+    Console.Write("\nМотивация: ");
+    if (minutes < 5)
+        Console.WriteLine("Начните с 5 минут в день. Это уже принесёт пользу!");
+    else if (minutes < 10)
+        Console.WriteLine("Хороший старт! Добавьте ещё немного для полной нормы.");
+    else
+        Console.WriteLine("Великолепно! Регулярная медитация улучшает качество жизни!");
+}
+
         //
         // СТУДЕНТ 6: Добавьте сюда метод CalculateSquats()
         //
         // СТУДЕНТ 7: Добавьте сюда метод CalculateWorkoutCalories()
         //
         // СТУДЕНТ 8: Добавьте сюда метод CalculateSleep()
-        //
+        static void CalculateSleep()
+{
+    Console.Write("Сколько часов вы спали вчера? ");
+    int hours = int.Parse(Console.ReadLine());
+    int normMin = 7;
+    int normMax = 9;
+    Console.WriteLine($"\nРезультаты:");
+    Console.WriteLine($"Сон: {hours} ч");
+    Console.WriteLine($"Норма: {normMin}–{normMax} ч");
+    Console.Write("\nРекомендация: ");
+    if (hours < normMin)
+        Console.WriteLine($"Вы недосыпаете {normMin - hours} ч. Хронический недосып снижает концентрацию и иммунитет.");
+    else if (hours > normMax)
+        Console.WriteLine($"Вы пересыпаете {hours - normMax} ч. Избыток сна тоже вреден — попробуйте режим.");
+    else
+        Console.WriteLine("Отличный сон! Вы в пределах нормы. Так держать!");
+}
+
         // СТУДЕНТ 9: Добавьте сюда метод CalculateBMI()
-        //
+        static void CalculateBMI()
+{
+    Console.Write("Введите ваш вес (кг): ");
+    double weight = double.Parse(Console.ReadLine());
+    Console.Write("Введите ваш рост (см): ");
+    double height = double.Parse(Console.ReadLine());
+    double heightM = height / 100.0;
+    double bmi = weight / (heightM * heightM);
+    string category;
+    if (bmi < 18.5)
+        category = "Дефицит массы тела";
+    else if (bmi < 25)
+        category = "Норма";
+    else if (bmi < 30)
+        category = "Избыточный вес";
+    else
+        category = "Ожирение";
+    Console.WriteLine($"\nРезультаты:");
+    Console.WriteLine($"ИМТ: {bmi:F1}");
+    Console.WriteLine($"Категория: {category}");
+    Console.Write("\nРекомендация: ");
+    if (bmi < 18.5)
+        Console.WriteLine("Обратите внимание на питание. Рекомендована консультация врача.");
+    else if (bmi < 25)
+        Console.WriteLine("Ваш вес в норме. Продолжайте поддерживать здоровый образ жизни!");
+    else if (bmi < 30)
+        Console.WriteLine("Рекомендуется больше физической активности и контроль питания.");
+    else
+        Console.WriteLine("Обратитесь к врачу для составления плана снижения веса.");
+}
+
         // СТУДЕНТ 10: Добавьте сюда метод CalculateHeartRate()
         //
         // СТУДЕНТ 11: Добавьте сюда метод CalculateMacros()
