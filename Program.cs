@@ -24,7 +24,7 @@ namespace HabitCalculator
                         break;
                     case "2":
                         // TODO: Студент 2: Добавить вызов функции CalculateWater()
-                        Console.WriteLine("Функция подсчёта воды пока не реализована.");
+                        CalculatePages();
                         break;
                     case "3":
                         // TODO: Студент 3: Добавить вызов функции CalculatePages()
@@ -130,7 +130,28 @@ namespace HabitCalculator
         // СТУДЕНТ 2: Добавьте сюда метод CalculateWater()
         //
         // СТУДЕНТ 3: Добавьте сюда метод CalculatePages()
-        //
+        static void CalculatePages()
+{
+    Console.Write("Сколько страниц вы прочитали сегодня? ");
+    int pages = int.Parse(Console.ReadLine());
+    int minutesSpent = pages * 2;
+    int hours = minutesSpent / 60;
+    int minutes = minutesSpent % 60;
+    int goal = 50;
+    double progress = (double)pages / goal * 100;
+    Console.WriteLine($"\nРезультаты:");
+    Console.WriteLine($"Прочитано: {pages} страниц");
+    Console.WriteLine($"Затрачено времени: {hours} ч {minutes} мин");
+    Console.WriteLine($"Прогресс к цели (50 стр): {progress:F0}%");
+    Console.Write("\nРекомендация: ");
+    if (pages < 20)
+        Console.WriteLine("Читайте больше! 20 страниц в день — хорошая привычка.");
+    else if (pages < 50)
+        Console.WriteLine("Отличный темп! Осталось совсем немного до цели!");
+    else
+        Console.WriteLine("Превосходно! Вы перевыполнили норму чтения!");
+}
+
         // СТУДЕНТ 4: Добавьте сюда метод CalculateCalories()
         //
         // СТУДЕНТ 5: Добавьте сюда метод CalculateMeditation()
